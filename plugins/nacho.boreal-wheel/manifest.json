@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "nacho.boreal-wheel",
+  "name": "Boreal · Media Luna",
+  "version": "2.0.0",
+  "author": "Nacho · Boreal",
+  "description": "Crescent-shaped workspace selector",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Workspace Orbit",
+    "description": "Rotating workspace dial",
+    "category": "Compositor",
+    "allowMultiple": false
+  }
+}

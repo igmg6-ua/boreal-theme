@@ -1,0 +1,45 @@
+/* Boreal GTK — opaque, legible surfaces and aurora selection. */
+@define-color accent_bg_color #79E3B6;
+@define-color accent_fg_color #203746;
+@define-color accent_color #A4F0CF;
+@define-color window_bg_color #263849;
+@define-color window_fg_color #E2EEE9;
+@define-color view_bg_color #263849;
+@define-color view_fg_color #E2EEE9;
+@define-color headerbar_bg_color #2D4556;
+@define-color headerbar_fg_color #E2EEE9;
+@define-color headerbar_border_color #617F90;
+@define-color headerbar_backdrop_color #2D4556;
+@define-color headerbar_shade_color rgba(15, 32, 46, 0.15);
+@define-color sidebar_bg_color #2D4556;
+@define-color sidebar_fg_color #E2EEE9;
+@define-color sidebar_backdrop_color #2D4556;
+@define-color sidebar_border_color #4F6B7D;
+@define-color secondary_sidebar_bg_color #30495B;
+@define-color secondary_sidebar_fg_color #E2EEE9;
+@define-color card_bg_color #344F60;
+@define-color card_fg_color #E2EEE9;
+@define-color dialog_bg_color #30495B;
+@define-color dialog_fg_color #E2EEE9;
+@define-color popover_bg_color #30495B;
+@define-color popover_fg_color #E2EEE9;
+@define-color shade_color rgba(15, 32, 46, 0.18);
+@define-color borders #536F80;
+@define-color theme_bg_color #263849;
+@define-color theme_fg_color #E2EEE9;
+@define-color theme_base_color #263849;
+@define-color theme_text_color #E2EEE9;
+@define-color theme_selected_bg_color #426878;
+@define-color theme_selected_fg_color #F0F7F2;
+@define-color success_color #91DEB6;
+@define-color warning_color #E6D3A0;
+@define-color error_color #F2A0A4;
+window { background-color: @window_bg_color; color: @window_fg_color; }
+headerbar { background: @headerbar_bg_color; color: @headerbar_fg_color; box-shadow: none; }
+popover > contents { border-radius: 16px; border: 1px solid #617F90; }
+button { border-radius: 10px; }
+button.suggested-action { background: @accent_bg_color; color: @accent_fg_color; }
+entry, searchentry { border-radius: 10px; background-color: #344F60; color: @view_fg_color; }
+row:selected, selection { background: #426878; color: #F0F7F2; }
+tooltip { background: #344F60; color: #E2EEE9; border-radius: 10px; }
+scale highlight, progressbar progress { background: @accent_bg_color; border-radius: 8px; }

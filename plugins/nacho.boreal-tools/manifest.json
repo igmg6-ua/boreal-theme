@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"nacho.boreal-tools","name":"Boreal · Accesos","version":"1.0.0","author":"Nacho · Boreal","description":"Clipboard history and reminder shortcuts","kinds":["bar-widget"],"entryPoints":{"barWidget":"BarWidget.qml"},"barWidget":{"displayName":"Boreal · Accesos","category":"Productivity","description":"Clipboard and reminders","allowMultiple":false}}

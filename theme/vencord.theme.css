@@ -1,0 +1,566 @@
+/**
+* @name Boreal · Aurora
+* @author Nacho · adapted from @oldjobobo Boreal
+* @version 0.2.0
+* @description Luminous aurora accents, slate-blue reading surfaces and soft rounded chrome
+**/
+
+/* Optional font import (comment out if you don't want a custom font) */
+
+:root {
+  /* Boreal semantic roles — synchronized with colors.toml. */
+  --boreal-bg: #263849;
+  --boreal-surface: #30495B;
+  --boreal-selection: #426878;
+  --boreal-muted: #A5BBC5;
+  --boreal-fg: #E2EEE9;
+  --boreal-bright: #F0F7F2;
+  --boreal-accent: #79E3B6;
+  --boreal-positive: #91DEB6;
+  --boreal-warning: #E6D3A0;
+  --boreal-danger: #F2A0A4;
+  --boreal-unread: #99C9EB;
+  --boreal-cool: #87D9DD;
+
+  /* Exact ANSI aliases retained for downstream snippets and debugging. */
+  --color00: #263849;
+  --color01: #F2A0A4;
+  --color02: #91DEB6;
+  --color03: #E6D3A0;
+  --color04: #79E3B6;
+  --color05: #C4B2EB;
+  --color06: #87D9DD;
+  --color07: #E2EEE9;
+  --color08: #A5BBC5;
+  --color09: #FFBAC0;
+  --color10: #B4F0CF;
+  --color11: #F1E2B8;
+  --color12: #99C9EB;
+  --color13: #D9C9F3;
+  --color14: #ADF0E9;
+  --color15: #F0F7F2;
+
+  /* Soft rounded corners */
+  --eh-radius-sm: 8px;
+  --eh-radius-md: 12px;
+  --eh-radius-lg: 16px;
+
+  /* Item color mapping */
+  --item-surface-0: var(--boreal-bg);
+  --item-surface-1: var(--boreal-surface);
+  --item-surface-2: var(--boreal-selection);
+  --item-surface-3: color-mix(in srgb, var(--boreal-selection) 72%, var(--boreal-surface));
+  --item-surface-4: var(--boreal-muted);
+
+  --item-text: var(--boreal-fg);
+  --item-text-muted: var(--boreal-muted);
+  --item-text-contrast: var(--boreal-bright);
+  --item-text-inverse: var(--boreal-bg);
+
+  --item-accent: var(--boreal-accent);
+  --item-accent-strong: var(--boreal-bright);
+  --item-positive: var(--boreal-positive);
+  --item-warning: var(--boreal-warning);
+  --item-danger: var(--boreal-danger);
+  --item-highlight: var(--color11);
+  --item-unread: var(--boreal-unread);
+
+  --item-mention-glow-1: var(--boreal-accent);
+  --item-mention-glow-2: var(--boreal-warning);
+  --item-mention-glow-3: var(--boreal-unread);
+
+  --item-message-text: var(--item-text);
+  --item-channel-name: var(--item-text-muted);
+  --item-channel-name-unread: var(--item-text);
+  --item-channel-name-selected: var(--item-text);
+  --item-username: var(--item-accent-strong);
+  --item-mention-foreground: var(--item-text);
+  --item-mention-text: var(--item-text);
+
+  --item-border: color-mix(in srgb, var(--item-surface-4) 45%, transparent);
+  --item-accent-dim: color-mix(in srgb, var(--item-accent) 55%, var(--item-surface-1));
+
+  /* UI surfaces (bridge vars) */
+  --eh-0: var(--item-surface-0);
+  --eh-1: var(--item-surface-1);
+  --eh-2: var(--item-surface-2);
+  --eh-3: var(--item-surface-3);
+  --eh-4: var(--item-surface-4);
+  --eh-border: var(--item-border);
+  --eh-gap: 12px;
+
+  --eh-accent: var(--item-accent);
+  --eh-accent-strong: var(--item-accent-strong);
+  --eh-danger: var(--item-danger);
+  --eh-accent-dim: var(--item-accent-dim);
+
+  --font-primary: "gg sans", "Noto Sans", sans-serif;
+  --font-display: "gg sans", "Noto Sans", sans-serif;
+  --eh-letter-spacing: 0.35px;
+}
+
+.theme-dark,
+.theme-darker,
+.theme-midnight,
+.visual-refresh {
+  /* Backgrounds */
+  --background-primary: var(--item-surface-1) !important;
+  --background-secondary: var(--item-surface-0) !important;
+  --background-secondary-alt: var(--item-surface-1) !important;
+  --background-tertiary: var(--item-surface-0) !important;
+  --background-accent: var(--item-surface-2) !important;
+  --background-floating: var(--item-surface-2) !important;
+
+  --background-base-lowest: var(--item-surface-0) !important;
+  --background-base-lower: var(--item-surface-0) !important;
+  --background-base-low: var(--item-surface-1) !important;
+  --background-base-tertiary: var(--item-surface-0) !important;
+
+  --background-surface-high: var(--item-surface-2) !important;
+  --background-surface-higher: var(--item-surface-2) !important;
+  --background-surface-highest: var(--item-surface-3) !important;
+  --bg-surface-raised: var(--item-surface-2) !important;
+  --bg-surface-overlay: var(--item-surface-1) !important;
+  --bg-base-secondary: var(--item-surface-0) !important;
+  --bg-base-tertiary: var(--item-surface-0) !important;
+  --bg-overlay-2: var(--item-surface-2) !important;
+  --bg-overlay-3: var(--item-surface-3) !important;
+
+  /* Inputs, cards, and modal surfaces that do not always inherit base tokens. */
+  --chat-background: var(--item-surface-1) !important;
+  --home-background: var(--item-surface-0) !important;
+  --channeltextarea-background: var(--item-surface-1) !important;
+  --input-background: var(--item-surface-1) !important;
+  --modal-background: var(--item-surface-1) !important;
+  --modal-footer-background: var(--item-surface-0) !important;
+  --card-primary-bg: var(--item-surface-1) !important;
+  --card-secondary-bg: var(--item-surface-0) !important;
+  --profile-body-background-color: var(--item-surface-1) !important;
+  --scrollbar-auto-thumb: color-mix(in srgb, var(--item-text-muted) 55%, transparent) !important;
+  --scrollbar-auto-track: transparent !important;
+
+  /* Modifiers */
+  --background-modifier-accent: color-mix(in srgb, var(--item-surface-2) 28%, transparent) !important;
+  --background-modifier-hover: color-mix(in srgb, var(--item-surface-2) 45%, var(--item-surface-1)) !important;
+  --background-modifier-active: color-mix(in srgb, var(--item-surface-2) 65%, var(--item-surface-1)) !important;
+  --background-modifier-selected: color-mix(in srgb, var(--item-surface-2) 88%, var(--item-surface-1)) !important;
+  --background-message-hover: color-mix(in srgb, var(--item-surface-2) 32%, transparent) !important;
+  --background-mentioned: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--item-accent) 22%, var(--item-surface-1)) 0%,
+    var(--item-surface-1) 100%
+  ) !important;
+  --background-mentioned-hover: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--item-accent) 32%, var(--item-surface-1)) 0%,
+    var(--item-surface-1) 100%
+  ) !important;
+  --mention-background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--item-accent) 28%, var(--item-surface-1)) 0%,
+    var(--item-surface-1) 100%
+  ) !important;
+  --mention-foreground: var(--item-mention-foreground) !important;
+
+  /* Text */
+  --text-normal: var(--item-text) !important;
+  --text-muted: var(--item-text-muted) !important;
+  --text-primary: var(--item-text) !important;
+  --text-secondary: color-mix(in srgb, var(--item-text) 75%, var(--item-text-muted)) !important;
+  --header-primary: var(--item-text) !important;
+  --header-secondary: color-mix(in srgb, var(--item-text) 75%, var(--item-text-muted)) !important;
+  --interactive-normal: var(--item-text) !important;
+  --interactive-hover: var(--item-text-contrast) !important;
+  --interactive-active: var(--item-text-contrast) !important;
+  --interactive-muted: var(--item-text-muted) !important;
+
+  /* Channel list text */
+  --channels-default: var(--item-channel-name) !important;
+  --channels-default-muted: color-mix(in srgb, var(--item-channel-name) 55%, transparent) !important;
+  --channels-default-unread: var(--item-channel-name-unread) !important;
+
+  /* Accents */
+  --brand-500: var(--item-accent) !important;
+  --brand-560: color-mix(in srgb, var(--item-accent) 18%, var(--item-surface-1)) !important;
+  --text-link: var(--item-accent) !important;
+  --channel-icon: var(--item-accent) !important;
+  --focus-primary: var(--item-highlight) !important;
+  --input-border-focus: var(--item-highlight) !important;
+
+  /* Buttons */
+  --button-filled-brand-background: var(--item-accent) !important;
+  --button-filled-brand-background-hover: var(--color12) !important;
+  --button-filled-brand-text: var(--item-text-inverse) !important;
+
+  --button-positive-background: var(--item-positive) !important;
+  --button-positive-background-hover: var(--color10) !important;
+  --button-positive-text: var(--item-text-inverse) !important;
+
+  --button-secondary-background: var(--item-surface-2) !important;
+  --button-secondary-background-hover: var(--item-surface-3) !important;
+  --button-secondary-text: var(--item-text) !important;
+
+  --button-danger-background: var(--item-danger) !important;
+  --button-danger-background-hover: var(--color09) !important;
+  --button-danger-text: var(--item-text-inverse) !important;
+
+  /* Status */
+  --status-positive: var(--item-positive) !important;
+  --status-warning: var(--item-warning) !important;
+  --status-danger: var(--item-danger) !important;
+}
+
+body {
+  letter-spacing: var(--eh-letter-spacing);
+}
+
+/* Message authors and body copy — scoped to the timeline to avoid recoloring
+ * profile, settings, forum, and member-list surfaces that reuse these classes. */
+[id^="chat-messages-"] [class*="username"] {
+  color: var(--item-username) !important;
+}
+
+:is(.theme-dark, .theme-darker, .theme-midnight, .visual-refresh)
+  [id^="chat-messages-"]
+  :is([class*="messageContent"], [class*="markup"]) {
+  color: var(--item-message-text) !important;
+}
+
+/* Channel row accents */
+[data-list-item-id^="channels___"][aria-selected="true"] {
+  background-color: var(--background-modifier-selected) !important;
+  box-shadow: inset 3px 0 0 0 var(--item-accent) !important;
+  border-radius: var(--eh-radius-md) !important;
+}
+
+[data-list-item-id^="channels___"][aria-selected="true"],
+[data-list-item-id^="channels___"][aria-selected="true"] * {
+  color: var(--item-channel-name-selected) !important;
+}
+
+[data-list-item-id^="channels___"]:hover {
+  background-color: var(--background-modifier-hover) !important;
+  box-shadow: inset 3px 0 0 0 var(--item-accent-dim) !important;
+  border-radius: var(--eh-radius-md) !important;
+}
+
+/* Channel icon base */
+[data-list-item-id^="channels___"] svg,
+[data-list-item-id^="channels___"] svg path {
+  fill: var(--item-accent-dim) !important;
+  color: var(--item-accent-dim) !important;
+}
+
+/* Unread channel icon */
+[data-list-item-id^="channels___"][class*="modeUnread"] svg,
+[data-list-item-id^="channels___"][class*="modeUnread"] svg path,
+[class*="modeUnread"] [class*="icon__"],
+[class*="modeUnread"] [class*="icon__"] path {
+  fill: var(--item-accent) !important;
+  color: var(--item-accent) !important;
+}
+
+/* Channel name states */
+[data-list-item-id^="channels___"]:not([class*="modeUnread"]):not([aria-selected="true"]) [class*="name"] *,
+li[class*="containerDefault"]:not([class*="modeUnread"]):not([class*="selected"]):not([class*="modeSelected"]) [class*="name"] *,
+#channels [class*="name__"] {
+  color: var(--item-channel-name) !important;
+}
+
+[data-list-item-id^="channels___"][class*="modeUnread"] [class*="name"] *,
+li[class*="containerDefault"][class*="modeUnread"] [class*="name"] *,
+#channels [class*="modeUnread"] [class*="name__"] {
+  color: var(--item-channel-name-unread) !important;
+}
+
+#channels [class*="modeSelected"] [class*="name__"] {
+  color: var(--item-channel-name-selected) !important;
+}
+
+/* Message composer surface and focus ring. Discord does not consistently
+ * consume channeltextarea/input variables on the visual-refresh composer. */
+[class*="channelTextArea"] {
+  background: transparent !important;
+}
+
+[class*="channelTextArea"] [class*="scrollableContainer"] {
+  background: var(--item-surface-1) !important;
+  border-color: var(--item-border) !important;
+}
+
+[class*="channelTextArea"]:focus-within {
+  box-shadow: 0 0 0 1px var(--item-highlight) inset !important;
+  border-color: var(--item-highlight) !important;
+}
+
+[class*="channelTextArea"]:focus-within [class*="scrollableContainer"] {
+  box-shadow: none !important;
+  border-color: inherit !important;
+}
+
+/* Post style input padding */
+[class*="textAreaForPostCreation"] {
+  padding: 8px 10px !important;
+  box-sizing: border-box !important;
+}
+
+/* Post media button spacing — do not affect unrelated containers that share
+ * the same generated module. */
+[class*="textAreaForPostCreation"] [class*="container__94439"] {
+  margin-left: 8px !important;
+}
+
+/* Forum and thread cards sometimes bypass the standard card tokens. */
+:is(
+  [class*="forumPostMessage"],
+  [class*="forumPost"]:not([class*="forumPostControls"])
+) {
+  background: var(--item-surface-1) !important;
+  border: 1px solid var(--item-border) !important;
+  border-radius: var(--eh-radius-md) !important;
+}
+
+:is(
+  [class*="forumPostMessage"],
+  [class*="forumPost"]:not([class*="forumPostControls"])
+):hover {
+  background: var(--background-modifier-hover) !important;
+  border-color: color-mix(in srgb, var(--item-accent) 35%, transparent) !important;
+}
+
+/* Mention highlight */
+div[class*="mentioned"],
+li[class*="mentioned"] {
+  background: var(--background-mentioned) !important;
+  box-shadow: none !important;
+  border-left: 3px solid var(--item-accent) !important;
+  border-radius: var(--eh-radius-md) !important;
+  position: relative;
+}
+
+div[class*="mentioned"]:hover,
+li[class*="mentioned"]:hover {
+  background: var(--background-mentioned-hover) !important;
+}
+
+div[class*="mentioned"]::before,
+li[class*="mentioned"]::before {
+  content: none !important;
+}
+
+/* Replying highlight */
+div[class*="replying"],
+li[class*="replying"] {
+  background: var(--background-mentioned) !important;
+  box-shadow: none !important;
+  border-left: 3px solid var(--item-unread) !important;
+  border-radius: var(--eh-radius-md) !important;
+  position: relative;
+}
+
+div[class*="replying"]:hover,
+li[class*="replying"]:hover {
+  background: var(--background-mentioned-hover) !important;
+}
+
+div[class*="replying"]::before,
+li[class*="replying"]::before {
+  content: none !important;
+}
+
+/* Message hover rounding */
+[id^="chat-messages-"] [class*="messageListItem"]:hover,
+[id^="chat-messages-"] [class*="messageListItem"]:hover > [class*="message"],
+[id^="chat-messages-"] [class*="messageListItem"]:hover [class*="contents"] {
+  background: var(--background-modifier-hover) !important;
+  border-radius: var(--eh-radius-md) !important;
+}
+
+/* Unread indicators and badges */
+div[class*="unreadBar"],
+span[class*="unreadBar"],
+div[class*="unreadPill"],
+span[class*="unreadPill"],
+div[class*="numberBadge"],
+span[class*="numberBadge"],
+div[class*="textBadge"],
+span[class*="textBadge"],
+div[class*="unread"][class*="unreadImportant"] {
+  background-color: var(--item-unread) !important;
+  color: var(--item-surface-1) !important;
+}
+
+/* New messages bar — partial module names survive Discord hash rotations. */
+[class*="messagesWrapper"] > [class*="newMessagesBar"][class*="barBase"],
+[class*="messagesWrapper"] [class*="newMessagesBar"][class*="barBase"] {
+  background: color-mix(in srgb, var(--item-surface-0) 90%, var(--item-unread) 10%) !important;
+  border: 1px solid color-mix(in srgb, var(--item-unread) 35%, transparent) !important;
+  color: var(--item-text) !important;
+  border-radius: 999px !important;
+  padding: 6px 12px !important;
+  height: auto !important;
+  min-height: 28px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  box-shadow: none !important;
+}
+
+div#---new-messages-bar[class*="divider"] {
+  --divider-color: color-mix(in srgb, var(--item-unread) 55%, transparent) !important;
+}
+
+div#---new-messages-bar[class*="divider"][class*="hasContent"] {
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--item-unread) 35%, transparent) 20%,
+      color-mix(in srgb, var(--item-unread) 35%, transparent) 70%,
+      transparent 84%,
+      transparent 100%
+    ) !important;
+  border-radius: var(--eh-radius-lg) !important;
+  padding: 4px 54px 4px 10px !important;
+  margin: 14px 0 6px 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  position: relative !important;
+}
+
+div#---new-messages-bar[class*="divider"][class*="isUnread"] {
+  --divider-color: color-mix(in srgb, var(--item-unread) 55%, transparent) !important;
+}
+
+div#---new-messages-bar[class*="divider"][class*="isUnread"] [class*="content"] {
+  background: color-mix(in srgb, var(--item-surface-1) 82%, var(--item-unread) 18%) !important;
+  border: 1px solid color-mix(in srgb, var(--item-unread) 55%, transparent) !important;
+  color: var(--item-unread) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  font-weight: 600 !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
+
+div#---new-messages-bar[class*="divider"][class*="isUnread"] [class*="unreadPill"] {
+  background-image: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--item-mention-glow-1) 45%, var(--item-surface-1)) 0%,
+    color-mix(in srgb, var(--item-mention-glow-2) 40%, var(--item-surface-1)) 50%,
+    color-mix(in srgb, var(--item-mention-glow-3) 35%, var(--item-surface-1)) 100%
+  ) !important;
+  color: var(--item-mention-text) !important;
+  border: 1px solid color-mix(in srgb, var(--item-unread) 55%, transparent) !important;
+  border-radius: 999px !important;
+  padding: 0 8px !important;
+  height: 16px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  font-size: 10px !important;
+  transform: translateY(1px) !important;
+  box-shadow: none !important;
+}
+
+div#---new-messages-bar[class*="divider"][class*="isUnread"] [class*="unreadPillCapStroke"] {
+  stroke: color-mix(in srgb, var(--item-unread) 55%, transparent) !important;
+}
+
+div#---new-messages-bar[class*="divider"][class*="isUnread"] [class*="unreadPillCap"],
+div#---new-messages-bar[class*="divider"][class*="isUnread"] [class*="unreadPillCap"] path {
+  fill: color-mix(in srgb, var(--item-unread) 55%, transparent) !important;
+  color: color-mix(in srgb, var(--item-unread) 55%, transparent) !important;
+  stroke: color-mix(in srgb, var(--item-unread) 55%, transparent) !important;
+}
+
+div#---new-messages-bar[class*="divider"][class*="isUnread"] [class*="unreadPillCap"],
+div#---new-messages-bar[class*="divider"][class*="isUnread"] [class*="unreadPillCap"] * {
+  display: none !important;
+}
+
+/* Unread mentions footer pill */
+div[class*="unreadMentionsIndicatorBottom"] > div {
+  background: color-mix(in srgb, var(--item-surface-1) 82%, var(--item-unread) 18%) !important;
+  color: var(--item-unread) !important;
+  border: 1px solid color-mix(in srgb, var(--item-unread) 55%, transparent) !important;
+}
+
+/* Jump to present / new messages pill */
+button[class*="jumpToPresentBar"],
+div[class*="jumpToPresentBar"] {
+  background: color-mix(in srgb, var(--item-surface-1) 82%, var(--item-unread) 18%) !important;
+  border-color: color-mix(in srgb, var(--item-unread) 55%, transparent) !important;
+  color: var(--item-unread) !important;
+}
+
+/* Inline @mention pills */
+:is(.theme-dark, .theme-darker, .theme-midnight, .visual-refresh)
+  [id^="chat-messages-"]
+  :is([class*="messageContent"], [class*="markup"])
+  [class*="mention"] {
+  background-image: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--item-mention-glow-1) 45%, var(--item-surface-1)) 0%,
+    color-mix(in srgb, var(--item-mention-glow-2) 40%, var(--item-surface-1)) 50%,
+    color-mix(in srgb, var(--item-mention-glow-3) 35%, var(--item-surface-1)) 100%
+  ) !important;
+  color: var(--item-mention-text) !important;
+  border: 1px solid color-mix(in srgb, var(--item-unread) 55%, transparent) !important;
+  box-shadow: none !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  line-height: 1.4 !important;
+  padding: 0.12em 0.55em !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.3px !important;
+  vertical-align: baseline !important;
+  text-shadow: none !important;
+}
+
+:is(.theme-dark, .theme-darker, .theme-midnight, .visual-refresh)
+  [id^="chat-messages-"]
+  :is([class*="messageContent"], [class*="markup"])
+  [class*="mention"]:hover {
+  background-image: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--item-mention-glow-1) 55%, var(--item-surface-1)) 0%,
+    color-mix(in srgb, var(--item-mention-glow-2) 50%, var(--item-surface-1)) 50%,
+    color-mix(in srgb, var(--item-mention-glow-3) 45%, var(--item-surface-1)) 100%
+  ) !important;
+  border-color: color-mix(in srgb, var(--item-unread) 75%, transparent) !important;
+  box-shadow: none !important;
+}
+
+/* Thread/voice active indicators — scoped to voice/activity rows. */
+[class*="voiceUser"] span[class*="live"],
+[class*="voiceUser"] span[class*="live"] span,
+div[class*="activity"] span[class*="dot"] {
+  background-color: var(--item-positive) !important;
+  color: var(--item-text-inverse) !important;
+}
+
+/* Voice and stream routes: neutralize decorative chrome without painting over
+ * shared video, participant tiles, controls, or identity surfaces. */
+:is(.callContainer_cb9592, .callContainer__722ff, [class*="callContainer"]) {
+  --bg-overlay-1: color-mix(in srgb, var(--item-surface-0) 28%, transparent);
+  --bg-overlay-2: color-mix(in srgb, var(--item-surface-0) 36%, transparent);
+  --bg-overlay-3: color-mix(in srgb, var(--item-surface-0) 44%, transparent);
+}
+
+:is(.callContainer_cb9592, .callContainer__722ff, [class*="callContainer"])
+  :is(.gradientContainer_bfe55a, [class*="gradientContainer"]) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Boreal final refinements: quiet reading, clear focus, restrained glow. */
+:root { --eh-radius-sm: 10px; --eh-radius-md: 16px; --eh-radius-lg: 20px;
+  --eh-letter-spacing: 0.1px; --eh-gap: 10px; }
+[class*="messageContent"] { line-height: 1.55; }

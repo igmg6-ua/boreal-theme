@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "nacho.boreal-bar",
+  "name": "Boreal · Órbita",
+  "version": "3.0.0",
+  "author": "Nacho · Boreal, adapted from Omarchy",
+  "description": "Productivity header with lunar workspace selector",
+  "kinds": [
+    "bar"
+  ],
+  "entryPoints": {
+    "bar": "Bar.qml"
+  },
+  "omarchy": {
+    "clonedFrom": "omarchy.bar"
+  }
+}

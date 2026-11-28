@@ -1,0 +1,1 @@
+Adapted from https://github.com/Maduki-tech/Omado at 2e3d1159b60c95e6f9960cdeb6fa0b4e84c3c3d1. MIT license preserved. Local task storage, Spanish UI, inline counter and explicit PlainText rendering. No network access. Original data path untouched.

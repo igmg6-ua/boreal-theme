@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "nacho.boreal-menu",
+  "name": "Boreal \u00b7 Command Menu",
+  "version": "1.0.0",
+  "author": "Nacho \u00b7 Boreal, adapted from Omarchy",
+  "description": "Quickshell-powered Omarchy command menu",
+  "kinds": [
+    "menu",
+    "bar-widget"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "menu": "Menu.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Boreal \u00b7 Command Menu",
+    "description": "Launches the Omarchy menu",
+    "category": "Compositor",
+    "allowMultiple": false
+  },
+  "omarchy": {
+    "clonedFrom": "omarchy.menu"
+  }
+}

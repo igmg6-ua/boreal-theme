@@ -1,0 +1,17 @@
+/* Boreal Spotify — slate cards, gentle curves, aurora focus. */
+:root { --border-radius-base: 14px; }
+.Root__main-view, .Root__nav-bar, .main-nowPlayingBar-container {
+  border-radius: 16px !important;
+}
+.main-nowPlayingBar-container {
+  background: #30495B !important;
+  border: 1px solid #536F80 !important;
+  margin: 0 10px 10px !important;
+  padding: 8px 16px !important;
+}
+.main-trackList-trackListRow:hover {
+  background: rgba(121, 227, 182, .09) !important;
+  border-radius: 10px !important;
+}
+.main-coverSlotExpanded-container { border-radius: 16px !important; }
+.main-playButton-PlayButton button { box-shadow: none !important; }

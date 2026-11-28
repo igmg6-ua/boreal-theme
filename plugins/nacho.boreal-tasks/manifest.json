@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "nacho.boreal-tasks",
+  "name": "Boreal · Tareas",
+  "version": "1.1.0",
+  "author": "Nacho · adapted from Maduki-tech/Omado",
+  "description": "Tareas locales adaptadas a Boreal",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Boreal · Tareas",
+    "description": "A minimal local todo list for your Omarchy bar",
+    "category": "Productivity",
+    "allowMultiple": false
+  }
+}
